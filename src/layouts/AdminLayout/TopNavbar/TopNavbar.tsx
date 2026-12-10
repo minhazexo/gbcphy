@@ -93,6 +93,7 @@ export default function TopNavbar({
             <Avatar src={avatarUrl ?? undefined} name={name} size="sm" className="top-navbar__user-avatar" />
           </button>
         </div>
+      </div>
 
       {notificationsOpen && (
         <div className="top-navbar__notifications-panel" onClick={(e) => e.stopPropagation()}>
