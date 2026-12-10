@@ -3,6 +3,7 @@
 
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import { AppRoutes } from "./routes/AppRoutes.tsx";
+import "../styles/responsive.scss";
 
 export default function App() {
   return (

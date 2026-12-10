@@ -46,8 +46,17 @@ export default function AdminLayout({ children }: { children?: React.ReactNode }
   }, []);
 
   useEffect(() => {
-    mainRef.current?.focus();
+    mainRef.current?.focus({ preventScroll: true });
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSidebarOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [sidebarOpen]);
 
   const handleSidebarToggle = useCallback((collapsed: boolean) => {
     setSidebarCollapsed(collapsed);
@@ -59,12 +68,6 @@ export default function AdminLayout({ children }: { children?: React.ReactNode }
 
   const handleOverlayClick = useCallback(() => {
     setSidebarOpen(false);
-  }, []);
-
-  const handleEscKeyDown = useCallback((e: React.KeyboardEvent) => {
-    if (e.key === "Escape") {
-      setSidebarOpen(false);
-    }
   }, []);
 
   const handleLogout = useCallback(async () => {
@@ -84,12 +87,6 @@ export default function AdminLayout({ children }: { children?: React.ReactNode }
   const role = user?.role ?? userRole ?? "admin";
   const avatarUrl = user?.avatar_url ?? null;
 
-  const mainContent = document.getElementById("main-content");
-  if (mainContent) {
-    mainContent.setAttribute("tabindex", "-1");
-    mainContent.focus();
-  }
-
   if (!authReady || rbacLoading || !isAuthenticated) {
     return null;
   }
@@ -101,7 +98,7 @@ export default function AdminLayout({ children }: { children?: React.ReactNode }
         </a>
 
         {isMobile && sidebarOpen && (
-          <div className="admin-layout__overlay" onClick={handleOverlayClick} aria-label="Close sidebar" role="button" onKeyDown={handleEscKeyDown} aria-hidden="false" />
+          <button type="button" className="admin-layout__overlay" onClick={handleOverlayClick} aria-label="Close navigation menu" />
         )}
 
         <header className="admin-layout__navbar">
@@ -119,6 +116,7 @@ export default function AdminLayout({ children }: { children?: React.ReactNode }
             className="admin-layout__main"
             id="main-content"
             ref={mainRef}
+            tabIndex={-1}
           >
             <motion.div
               className="admin-layout__content"

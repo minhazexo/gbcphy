@@ -54,7 +54,7 @@ export default function TopNavbar({
     <nav className="top-navbar" aria-label="Top navigation">
       <div className="top-navbar__inner">
         <div className="top-navbar__left">
-          <button type="button" className="top-navbar__menu-toggle" onClick={onMenuToggle} aria-label="Open navigation">
+          <button type="button" className="top-navbar__menu-toggle" onClick={onMenuToggle} aria-label="Toggle navigation" aria-controls="admin-sidebar">
             <span className="top-navbar__hamburger" aria-hidden="true">
               <span></span><span></span><span></span>
             </span>
@@ -85,14 +85,14 @@ export default function TopNavbar({
             {theme === "dark" ? <FaSun size={16} /> : <FaMoon size={16} />}
           </button>
 
-          <div className="top-navbar__user" onClick={() => setUserMenuOpen(!userMenuOpen)} aria-label="User menu" role="button" tabIndex={0}>
+          <button type="button" className="top-navbar__user" onClick={() => setUserMenuOpen((open) => !open)} aria-label={`User menu for ${name}`} aria-haspopup="true" aria-expanded={userMenuOpen}>
             <div className="top-navbar__user-info">
               <div className="top-navbar__user-name">{name}</div>
               <div className="top-navbar__user-role">{role}</div>
             </div>
             <Avatar src={avatarUrl ?? undefined} name={name} size="sm" className="top-navbar__user-avatar" />
           </div>
-        </div>
+        </button>
       </div>
 
       {notificationsOpen && (

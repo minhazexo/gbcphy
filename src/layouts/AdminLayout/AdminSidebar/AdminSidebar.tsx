@@ -49,7 +49,7 @@ export default function AdminSidebar({ onToggle, collapsed, open }: { onToggle: 
   }, [onToggle]);
 
   return (
-    <nav className={`admin-sidebar ${!open ? "admin-sidebar--closed" : ""} ${collapsed ? "collapsed" : ""}`} aria-label="Main navigation" role="navigation">
+    <nav id="admin-sidebar" className={`admin-sidebar ${!open ? "admin-sidebar--closed" : ""} ${collapsed ? "collapsed" : ""}`} aria-label="Main navigation" role="navigation">
       <div className="admin-sidebar__nav-wrap">
         <ul className="admin-sidebar__nav">
           {SIDEBAR_ITEMS.filter((item) => isAdminRoute(item.path)).map((item) => {

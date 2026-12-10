@@ -119,12 +119,13 @@ const DataTable = ({
             type="text"
             placeholder="Search..."
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => { setSearch(e.target.value); setPage(1); }}
             className="admin-data-table__search-input"
           />
         </div>
       )}
-      <table className="admin-data-table__table">
+      <div className="admin-data-table__scroll" role="region" aria-label={`${ariaLabel} table; scroll horizontally to view all columns`} tabIndex={0}>
+        <table className="admin-data-table__table" aria-label={ariaLabel}>
         <thead>
           <tr>
             {columns.map((col) => (
@@ -152,8 +153,8 @@ const DataTable = ({
           </tr>
         </thead>
         <tbody>
-          {currentPageData.map((row) => {
-            const rowId = itemId && row[itemId] ? String(row[itemId]) : Math.random().toString();
+          {currentPageData.map((row, rowIndex) => {
+            const rowId = itemId && row[itemId] != null ? String(row[itemId]) : `row-${rowIndex}`;
             return (
               <tr key={rowId} className="admin-data-table__tr">
                 {columns.map((col) => {
@@ -188,7 +189,8 @@ const DataTable = ({
             );
           })}
         </tbody>
-      </table>
+        </table>
+      </div>
       {paginatable && totalPages > 1 && (
         <div className="admin-data-table__pagination">
           <button

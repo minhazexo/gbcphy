@@ -196,3 +196,22 @@
   display: flex;
   justify-content: center;
 }
+
+
+.admin-data-table__scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.admin-data-table__table {
+  min-width: 38rem;
+}
+
+.admin-data-table__pagination {
+  flex-wrap: wrap;
+  gap: var(--admin-space-3);
+}

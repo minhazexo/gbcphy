@@ -183,18 +183,23 @@ export default function Header() {
 
   // Matrix rain canvas
   useEffect(() => {
-    if (!canvasRef.current) return;
+    if (!canvasRef.current || reduceMotion || window.matchMedia("(max-width: 768px)").matches) return;
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     const context = ctx;
-    canvas.width = window.innerWidth;
-    canvas.height = 80;
-
     const letters = "55286324174175286396385274285363682752525363669574152683968527525268".split("");
     const fontSize = 12;
-    const columns = Math.floor(canvas.width / fontSize);
-    const drops = new Array(columns).fill(1);
+    let drops: number[] = [];
+    const resizeCanvas = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = 80;
+      const columns = Math.floor(canvas.width / fontSize);
+      drops = Array.from({ length: columns }, (_, index) => drops[index] ?? 1);
+    };
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas, { passive: true });
 
     function draw() {
       context.fillStyle = "rgba(0, 0, 0, 0.05)";
@@ -210,9 +215,12 @@ export default function Header() {
       }
     }
 
-    const interval = setInterval(draw, 35);
-    return () => clearInterval(interval);
-  }, [isScrolled]);
+    const interval = window.setInterval(draw, 50);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener("resize", resizeCanvas);
+    };
+  }, [isScrolled, reduceMotion]);
 
   const { theme, toggleTheme } = useTheme();
 
